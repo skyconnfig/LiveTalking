@@ -46,6 +46,7 @@ import torch
 from typing import Dict
 from logger import logger
 import gc
+#from dify.dify_sdk import chat
 
 
 app = Flask(__name__)
@@ -141,6 +142,12 @@ async def offer(request):
         ),
     )
 
+# def chat_with_dify(session_id,text,nerfreal):
+#     chat_resp=chat(text,str(session_id),conversation_id=None)
+#     answer=chat_resp["answer"]["answer"]
+#     print(answer)
+#     nerfreal.put_msg_txt(answer)
+
 async def human(request):
     try:
         params = await request.json()
@@ -152,7 +159,9 @@ async def human(request):
         if params['type']=='echo':
             nerfreals[sessionid].put_msg_txt(params['text'])
         elif params['type']=='chat':
-            asyncio.get_event_loop().run_in_executor(None, llm_response, params['text'],nerfreals[sessionid])                         
+            # asyncio.get_event_loop().run_in_executor(None, chat_with_dify, sessionid,params['text'],nerfreals[sessionid])  
+           asyncio.get_event_loop().run_in_executor(None, llm_response, params['text'],nerfreals[sessionid])                         
+            #nerfreals[sessionid].put_msg_txt(res)                       
             #nerfreals[sessionid].put_msg_txt(res)
 
         return web.Response(
